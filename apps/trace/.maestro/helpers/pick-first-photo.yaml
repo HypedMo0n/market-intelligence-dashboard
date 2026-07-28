@@ -1,0 +1,30 @@
+# Selects the first image in the system photo picker.
+#
+# The picker is an OS surface, so this is inherently position-based and is the
+# most fragile step in the suite. If it breaks after an OS update, this is the
+# only file that needs changing.
+appId: ${MAESTRO_APP_ID}
+---
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          point: "20%,25%"
+      - runFlow:
+          when:
+            visible: "Add"
+          commands:
+            - tapOn: "Add"
+
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn:
+          point: "20%,25%"
+      - runFlow:
+          when:
+            visible: "Allow"
+          commands:
+            - tapOn: "Allow"

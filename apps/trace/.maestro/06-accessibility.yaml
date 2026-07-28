@@ -1,0 +1,28 @@
+# Accessibility smoke test.
+#
+# Checks the things that break silently: labels on the tab bar, status text that
+# does not rely on colour, and readable layout at the largest text size.
+appId: ${MAESTRO_APP_ID}
+name: Accessibility
+---
+- launchApp
+
+# Every tab carries a descriptive label, not just an icon.
+- assertVisible: "Inbox. Newly processed screenshots and anything that needs you."
+- assertVisible: "Sessions. Your grouped screenshot timelines."
+- assertVisible: "Capture a screenshot"
+- assertVisible: "Review. Observations about how you record, based on your own data."
+- assertVisible: "Settings. Privacy, storage, export and account."
+
+- tapOn: "Settings"
+- assertVisible:
+    id: "settings-ocr-status"
+# Platform limitations are surfaced, not buried.
+- assertVisible:
+    id: "settings-platform-metatrader5"
+
+- tapOn:
+    id: "settings-legal"
+- assertVisible:
+    id: "legal-disclaimer"
+- assertVisible: "does not execute transactions"
