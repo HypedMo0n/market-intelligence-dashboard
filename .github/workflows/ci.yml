@@ -1,22 +1,19 @@
-# Reference CI workflow for the Trace app.
+# Continuous integration for Trace.
 #
-# Copy to .github/workflows/trace.yml to enable. It runs the full verification
-# suite including the row-level-security tests, which need only a PostgreSQL
-# service container — no Docker-in-Docker and no Supabase CLI.
-name: Trace
+# Runs the full verification suite including the row-level-security tests. Those
+# need only a PostgreSQL service container — no Docker-in-Docker and no Supabase
+# CLI — because supabase/tests/00_supabase_shim.sql recreates the handful of
+# Supabase objects the migrations depend on.
+name: CI
 
 on:
   push:
-    paths: ['apps/trace/**']
+    branches: [main]
   pull_request:
-    paths: ['apps/trace/**']
 
 jobs:
   verify:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: apps/trace
 
     services:
       postgres:
@@ -39,7 +36,6 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: apps/trace/package-lock.json
 
       - run: npm ci
 

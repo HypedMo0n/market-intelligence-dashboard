@@ -63,7 +63,6 @@ Expo Go does not contain. See [Create development builds](#create-development-bu
 ## Install dependencies
 
 ```bash
-cd apps/trace
 npm install
 ```
 
@@ -467,7 +466,7 @@ supabase storage rm --recursive ss:///exports
 ## Project layout
 
 ```text
-apps/trace/
+trace-app/
   app/                    Expo Router routes
     (auth)/               sign-in
     (tabs)/               Inbox, Sessions, Capture, Review, Settings
