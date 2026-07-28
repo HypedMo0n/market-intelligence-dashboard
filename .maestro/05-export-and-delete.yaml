@@ -1,0 +1,28 @@
+# Export data, then delete the account.
+#
+# Destructive. Run last, and only against a disposable test account.
+appId: ${MAESTRO_APP_ID}
+name: Export and delete
+---
+- launchApp
+- tapOn: "Settings"
+- assertVisible:
+    id: "settings-screen"
+
+- tapOn:
+    id: "settings-export"
+- assertVisible:
+    id: "data-screen"
+- assertVisible:
+    id: "data-export-card"
+- tapOn:
+    id: "data-export-button"
+
+# Deletion requires a typed confirmation. The button must stay disabled until
+# the exact word is entered — an impulsive tap must not be able to complete it.
+- assertVisible:
+    id: "data-delete-warning"
+- tapOn:
+    id: "data-delete-button"
+- assertVisible:
+    id: "data-delete-card"

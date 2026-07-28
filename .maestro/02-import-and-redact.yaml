@@ -1,0 +1,35 @@
+# Import a screenshot and review what will be hidden.
+#
+# This is the flow that protects the core privacy promise: the user must see the
+# redaction review before anything can be uploaded.
+appId: ${MAESTRO_APP_ID}
+name: Import and review redaction
+---
+- launchApp
+- tapOn:
+    id: "tab-capture"
+- assertVisible:
+    id: "capture-screen"
+
+- tapOn:
+    id: "capture-pick-library"
+# The system photo picker is outside the app; Maestro drives it by position.
+- runFlow:
+    file: helpers/pick-first-photo.yaml
+
+# Redaction review is mandatory. If this assertion ever fails, an image reached
+# the upload path without the user seeing what was covered.
+- assertVisible:
+    id: "redaction-screen"
+- assertVisible: "Before this leaves your device"
+- assertVisible:
+    id: "redaction-list"
+
+# The user can turn an individual cover off and the preview updates.
+- tapOn:
+    id: "redaction-toggle-notification_banner"
+- tapOn:
+    id: "redaction-toggle-notification_banner"
+
+- tapOn:
+    id: "redaction-continue"

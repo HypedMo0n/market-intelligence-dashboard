@@ -1,0 +1,22 @@
+# Sign in with an email link.
+#
+# Requires a Supabase project with email auth enabled and a test inbox. Set
+# MAESTRO_TEST_EMAIL before running.
+appId: ${MAESTRO_APP_ID}
+name: Sign in
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "sign-in-screen"
+
+- tapOn:
+    id: "sign-in-email"
+- inputText: ${MAESTRO_TEST_EMAIL}
+- tapOn:
+    id: "sign-in-send"
+
+# The confirmation screen must name the address, so a typo is obvious before the
+# user goes looking in the wrong inbox.
+- assertVisible: "Check your email"
+- assertVisible: ${MAESTRO_TEST_EMAIL}

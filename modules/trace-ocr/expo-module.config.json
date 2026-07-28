@@ -1,0 +1,9 @@
+{
+  "platforms": ["ios", "android"],
+  "ios": {
+    "modules": ["TraceOcrModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.traceocr.TraceOcrModule"]
+  }
+}

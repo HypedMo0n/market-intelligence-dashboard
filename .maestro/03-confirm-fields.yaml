@@ -1,0 +1,40 @@
+# Confirm uncertain fields in a bounded burst.
+appId: ${MAESTRO_APP_ID}
+name: Confirm uncertain fields
+---
+- launchApp
+- assertVisible:
+    id: "inbox-screen"
+
+- runFlow:
+    when:
+      visible:
+        id: "inbox-start-button"
+    commands:
+      - tapOn:
+          id: "inbox-start-button"
+      - assertVisible:
+          id: "confirm-screen"
+      - assertVisible:
+          id: "confirm-question"
+
+      # Skip must always be available and must never be styled as a failure.
+      - assertVisible:
+          id: "confirm-skip"
+      # "Not visible" is a first-class answer, not a hidden fallback.
+      - assertVisible:
+          id: "confirm-not-visible"
+
+      - tapOn:
+          id: "confirm-accept"
+
+      # Undo appears immediately after answering, with no confirmation dialog.
+      - assertVisible:
+          id: "confirm-undo"
+      - tapOn:
+          id: "confirm-undo"
+      - assertNotVisible:
+          id: "confirm-undo"
+
+      - tapOn:
+          id: "confirm-accept"
