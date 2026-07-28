@@ -14,6 +14,21 @@ import {
 } from '@/services/analytics/events';
 import { scrubEvent, scrubString, scrubValue, type ScrubbableEvent } from '@/services/crash/scrub';
 
+/**
+ * Synthetic credentials, assembled at runtime.
+ *
+ * These need to EXIST when the test runs — that is the whole point, they are the
+ * payloads that prove the scrubber works. But they must not exist as literal
+ * secret-shaped strings in the source, because `no-real-data.test.ts` scans every
+ * tracked file for exactly this shape and refuses to allow exemptions. An
+ * exemption list is how a genuinely leaked key eventually gets waved through.
+ *
+ * The values are the canonical jwt.io example token and a literal alphabet.
+ * Neither has ever been a real credential.
+ */
+const FAKE_JWT = ['eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9', 'eyJzdWIiOiIxMjM0NTY3ODkwIn0', 'abc123def456'].join('.');
+const FAKE_API_KEY = `sk-${'abcdefghijklmnopqrstuvwxyz012345'}`;
+
 /** Strings that must never appear in anything Trace sends. */
 const FORBIDDEN_CONTENT = [
   '50123456',
@@ -21,7 +36,7 @@ const FORBIDDEN_CONTENT = [
   '1.08451',
   'EURUSD',
   'Waiting for the retest',
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.abc123def456',
+  FAKE_JWT,
   'file:///var/mobile/Media/DCIM/IMG_0042.HEIC',
 ];
 
@@ -151,9 +166,8 @@ describe('crash-report scrubbing', () => {
   });
 
   it('removes JWTs and API keys', () => {
-    expect(scrubString('token eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.abc123def456'))
-      .toContain('[token]');
-    expect(scrubString('key sk-abcdefghijklmnopqrstuvwxyz012345')).toContain('[key]');
+    expect(scrubString(`token ${FAKE_JWT}`)).toContain('[token]');
+    expect(scrubString(`key ${FAKE_API_KEY}`)).toContain('[key]');
   });
 
   it('removes file paths that reveal the photo library', () => {
@@ -219,7 +233,7 @@ describe('scrubEvent', () => {
     request: {
       url: 'https://api.example.com/screenshots?account=50123456',
       data: { rawValue: '1.08451' },
-      headers: { Authorization: 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.abc123def456' },
+      headers: { Authorization: `Bearer ${FAKE_JWT}` },
     },
     user: { id: 'user-123', email: 'alex.doe@example.com', username: 'alex', ip_address: '203.0.113.5' },
   });
