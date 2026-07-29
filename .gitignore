@@ -22,3 +22,11 @@ node_modules/
 .env
 .env.local
 *.log
+
+# Trace app (Expo)
+apps/trace/node_modules/
+apps/trace/.expo/
+apps/trace/ios/
+apps/trace/android/
+apps/trace/dist/
+apps/trace/expo-env.d.ts
