@@ -1,6 +1,0 @@
-# Maestro configuration for Trace.
-#
-# Flows are ordered so `maestro test .maestro` runs sign-in first and leaves the
-# account in a known state. Each flow is also runnable on its own.
-flows:
-  - "*.yaml"
